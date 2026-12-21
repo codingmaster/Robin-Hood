@@ -2489,6 +2489,52 @@
             dlgOptions.appendChild(giveBtn);
 
             if (!ok) {
+                const altBtn = document.createElement('button');
+                altBtn.className = 'dlg-opt';
+                altBtn.textContent = '🧠 Quiz-Aufgabe lösen (statt sammeln)';
+                altBtn.addEventListener('click', () => {
+                    const qItem = nextQuizItem();
+                    dlgOptions.innerHTML = '';
+                    dlgTag.textContent = 'Ersatz-Aufgabe';
+                    dlgStory.textContent = qItem.story || '';
+                    dlgQuestion.textContent = qItem.q;
+                    let solved = false;
+                    qItem.opts.forEach((optText, idx) => {
+                        const b = document.createElement('button');
+                        b.className = 'dlg-opt';
+                        b.textContent = optText;
+                        b.addEventListener('click', () => {
+                            if (solved) return;
+                            if (idx === qItem.correct) {
+                                solved = true;
+                                b.classList.add('correct');
+                                dlgOptions.querySelectorAll('.dlg-opt').forEach(el => { el.disabled = true; });
+                                v.questDone = true;
+                                v.happyTimer = 3.5;
+                                totalQuestsSolved++;
+                                inv.gold += 8;
+                                addScore(Math.round(150 * diff.scoreMult));
+                                sfx('right');
+                                spawnParticles(v.x, v.y - 60, '#4ade80', 18);
+                                dlgFeedback.className = 'dlg-feedback good';
+                                dlgFeedback.textContent = `✅ Super! Aufgabe erledigt (+8 Gold, +${Math.round(150 * diff.scoreMult)} Punkte)`;
+                                if (qItem.subject && typeof recordLearningStat === 'function') recordLearningStat(qItem.subject);
+                                dlgCloseBtn.textContent = 'Weiter';
+                                dlgCloseBtn.style.display = 'block';
+                                updateHUD();
+                            } else {
+                                b.classList.add('wrong');
+                                b.disabled = true;
+                                sfx('bad');
+                                dlgFeedback.className = 'dlg-feedback bad';
+                                dlgFeedback.textContent = '❌ Nicht ganz richtig — probier es nochmal!';
+                            }
+                        });
+                        dlgOptions.appendChild(b);
+                    });
+                    dlgCloseBtn.style.display = 'none';
+                });
+                dlgOptions.appendChild(altBtn);
                 dlgCloseBtn.textContent = 'Ressourcen sammeln gehen';
                 dlgCloseBtn.style.display = 'block';
             } else {
