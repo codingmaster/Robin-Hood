@@ -839,9 +839,9 @@
 
             <div class="sec-lbl">Schwierigkeit wählen</div>
             <div class="diff-row" id="startDiffRow">
-                <button class="sel-btn easy" data-diff="easy"><strong>Leicht</strong><span>Sanft · x0.8</span></button>
-                <button class="sel-btn selected medium" data-diff="medium"><strong>Mittel</strong><span>Arcade · x1.0</span></button>
-                <button class="sel-btn hard" data-diff="hard"><strong>Schwer</strong><span>Profi · x1.5</span></button>
+                <button class="sel-btn easy" data-diff="easy"><strong>Leicht</strong><span>2 Helfer · viele Pfeile · x0.8</span></button>
+                <button class="sel-btn selected medium" data-diff="medium"><strong>Mittel</strong><span>1 Helfer · wenig Pfeile · x1.0</span></button>
+                <button class="sel-btn hard" data-diff="hard"><strong>Schwer</strong><span>Solo · nur Normal · x1.5</span></button>
             </div>
 
             <div class="sec-lbl">Klasse wählen (Lernaufgaben)</div>
@@ -850,15 +850,6 @@
                 <button class="sel-btn selected ally" data-grade="2"><strong>2. Klasse</strong><span>Basis-Mix</span></button>
                 <button class="sel-btn ally" data-grade="3"><strong>3. Klasse</strong><span>Kniffliger</span></button>
                 <button class="sel-btn ally" data-grade="4"><strong>4. Klasse</strong><span>Profi-Quiz</span></button>
-            </div>
-
-            <div class="sec-lbl">Anzahl Verbündete (0–4)</div>
-            <div class="ally-row" id="startAllyRow">
-                <button class="sel-btn ally" data-allies="0"><strong>0</strong><span>Solo</span></button>
-                <button class="sel-btn ally" data-allies="1"><strong>1</strong><span>Little John</span></button>
-                <button class="sel-btn selected ally" data-allies="2"><strong>2</strong><span>+ Will Scarlet</span></button>
-                <button class="sel-btn ally" data-allies="3"><strong>3</strong><span>+ Bruder Tuck</span></button>
-                <button class="sel-btn ally" data-allies="4"><strong>4</strong><span>+ Maid Marian</span></button>
             </div>
 
             <div class="rules-box">
@@ -1420,18 +1411,19 @@
 
     // Difficulty Config
     const DIFFS = {
-        easy:   { label: 'Leicht', scoreMult: 0.8, guardHp: 1, fireCd: 4.6, dmg: 10, maxHp: 120, bossHp: 440 },
-        medium: { label: 'Mittel', scoreMult: 1.0, guardHp: 2, fireCd: 3.6, dmg: 15, maxHp: 100, bossHp: 680 },
-        hard:   { label: 'Schwer', scoreMult: 1.5, guardHp: 3, fireCd: 2.6, dmg: 22, maxHp: 85,  bossHp: 940 }
+        easy:   { label: 'Leicht', scoreMult: 0.8, guardHp: 1, fireCd: 4.6, dmg: 10, maxHp: 120, bossHp: 440, allies: 2, startAmmo: { normal: Infinity, net: 6, double: 8, glue: 6, itch: 6, fog: 4 } },
+        medium: { label: 'Mittel', scoreMult: 1.0, guardHp: 2, fireCd: 3.6, dmg: 15, maxHp: 100, bossHp: 680, allies: 1, startAmmo: { normal: Infinity, net: 2, double: 2, glue: 2, itch: 1, fog: 1 } },
+        hard:   { label: 'Schwer', scoreMult: 1.5, guardHp: 3, fireCd: 2.6, dmg: 22, maxHp: 85,  bossHp: 940, allies: 0, startAmmo: { normal: Infinity, net: 0, double: 0, glue: 0, itch: 0, fog: 0 } }
     };
     let diffKey = 'medium';
     let diff = DIFFS.medium;
-    let selectedAllies = 2;
+    let selectedAllies = diff.allies;
 
     document.querySelectorAll('#startDiffRow .sel-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             diffKey = btn.dataset.diff;
             diff = DIFFS[diffKey];
+            selectedAllies = diff.allies;
             document.querySelectorAll('#startDiffRow .sel-btn').forEach(b => b.classList.toggle('selected', b.dataset.diff === diffKey));
         });
     });
@@ -2338,7 +2330,7 @@
         shuffledQuiz = shuffleArray(getActiveQuizPool());
         shuffledFetch = shuffleArray(FETCH_POOL);
         inv = { gold: 5, stone: 0, wheat: 0, straw: 0 };
-        arrowAmmo = { normal: Infinity, net: 3, double: 4, glue: 3, itch: 3, fog: 2 };
+        arrowAmmo = { ...diff.startAmmo };
         currentArrow = 'normal';
         robin.maxHp = diff.maxHp;
         robin.hp = diff.maxHp;
