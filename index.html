@@ -25,6 +25,7 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
+            min-height: 100dvh;
             width: 100vw;
         }
 
@@ -32,6 +33,7 @@
             position: relative;
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             max-width: 1520px;
             max-height: 900px;
             overflow: hidden;
@@ -46,6 +48,7 @@
                 border: none;
                 border-radius: 0;
                 max-height: 100vh;
+                max-height: 100dvh;
             }
         }
 
@@ -316,7 +319,7 @@
         /* Touch Controls */
         .touch-bar {
             position: absolute;
-            bottom: 12px;
+            bottom: max(12px, env(safe-area-inset-bottom));
             left: 12px;
             right: 12px;
             display: none;
