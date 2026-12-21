@@ -809,7 +809,7 @@
 
     <!-- Desktop Controls Hint -->
     <div class="controls-hint" id="controlsHint">
-        <strong>← → / A D:</strong> Laufen &nbsp;|&nbsp; <strong>↑ / W:</strong> Springen &nbsp;|&nbsp; <strong>↓ / S:</strong> Ducken &nbsp;|&nbsp; <strong>1–6:</strong> Pfeilart &nbsp;|&nbsp; <strong>E:</strong> Reden &nbsp;|&nbsp; <strong>SPACE:</strong> 5 Gold geben &nbsp;|&nbsp; <strong>Maus ziehen:</strong> Schießen
+        <strong>← → / A D:</strong> Laufen &nbsp;|&nbsp; <strong>↑ / W:</strong> Springen &nbsp;|&nbsp; <strong>↓ / S:</strong> Ducken &nbsp;|&nbsp; <strong>1–6:</strong> Pfeilart &nbsp;|&nbsp; <strong>SPACE:</strong> 5 Gold geben &nbsp;|&nbsp; <strong>Maus ziehen:</strong> Schießen
     </div>
 
     <!-- Mobile Touch Bar -->
@@ -820,7 +820,6 @@
             <button class="t-btn" data-key="ArrowRight">▶</button>
         </div>
         <div class="touch-cluster">
-            <button class="t-btn talk-btn" id="touchTalkBtn">💬 E</button>
             <button class="t-btn gold-btn" id="touchGoldBtn">🪙</button>
             <button class="t-btn" data-key="ArrowUp">▲</button>
         </div>
@@ -858,7 +857,7 @@
                 • Rette <strong>Sherwood Forest</strong>, das <strong>Dorf</strong> und <strong>Schloss Nottingham</strong> — und feiere zum Finale das große <strong>Winterfest</strong> mit eigenem Weihnachtsbaum!<br>
                 • Hilf den Dorfbewohnern mit <strong>Lernaufgaben</strong> (Deutsch, Mathe &amp; Sachkunde) und sammele <strong>Sticker</strong> für dein <strong>Stickerbuch 📖</strong>.<br>
                 • Verteile Gold, weiche Wachen aus und triff im <strong>Zielscheiben-Minispiel</strong> ins Schwarze!<br><br>
-                <strong>🎮 So spielst du:</strong> <strong>← →</strong> / <strong>A D</strong> Laufen · <strong>↑</strong> / <strong>W</strong> Springen · <strong>F</strong> oder Klick Schießen · <strong>1–6</strong> Pfeilart · <strong>E</strong> Reden &amp; Rätsel · <strong>SPACE</strong> Gold verschenken (<em>Tipp: Auf dem Handy gibt es Touch-Buttons!</em>)
+                <strong>🎮 So spielst du:</strong> <strong>← →</strong> / <strong>A D</strong> Laufen · <strong>↑</strong> / <strong>W</strong> Springen · <strong>F</strong> oder Klick Schießen · <strong>1–6</strong> Pfeilart · <strong>Dorfbewohner berühren</strong> für Aufgaben · <strong>SPACE</strong> Gold verschenken (<em>Tipp: Auf dem Handy gibt es Touch-Buttons!</em>)
             </div>
 
             <div class="btn-row" style="margin-top:8px;flex-wrap:wrap;justify-content:center;">
@@ -2380,7 +2379,9 @@
         return Object.entries(req).map(([k, n]) => `${n}x ${RES_META[k].icon} ${RES_META[k].label}`).join(' + ');
     }
 
+    let spaceHintTimer = 0;
     function openVillagerDialog(v) {
+        v.dialogOpened = true;
         state = 'dialog';
         keys.left = keys.right = keys.up = keys.down = false;
         sfx('dialog');
@@ -2677,8 +2678,7 @@
             keys.up = down;
         }
         if (down && state === 'playing') {
-            if (code === 'KeyE') tryTalk();
-            if (code === 'Space') tryGiveGold();
+            if (code === 'Space') { spaceHintTimer = 0; tryGiveGold(); }
             if (code === 'Digit1') selectArrowType('normal');
             if (code === 'Digit2') selectArrowType('net');
             if (code === 'Digit3') selectArrowType('double');
@@ -2704,8 +2704,7 @@
         btn.addEventListener('pointerleave', up);
         btn.addEventListener('pointercancel', up);
     });
-    document.getElementById('touchTalkBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); tryTalk(); });
-    document.getElementById('touchGoldBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); tryGiveGold(); });
+    document.getElementById('touchGoldBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); spaceHintTimer = 0; tryGiveGold(); });
 
     function getCanvasLogicalPos(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
@@ -3076,7 +3075,15 @@
         });
 
         // Villagers
+        let canDonateHint = false;
         villagers.forEach(v => {
+            if (!v.questDone && !v.dialogOpened && state === 'playing' && Math.abs(v.x - robin.x) < 58 && Math.abs(v.y - robin.y) < 60) {
+                openVillagerDialog(v);
+                return;
+            }
+            if (!v.givenGold && inv.gold >= 5 && Math.abs(v.x - robin.x) < 260) {
+                canDonateHint = true;
+            }
             if (v.hurtTimer > 0) v.hurtTimer -= dt;
             if (v.happyTimer > 0) { v.happyTimer -= dt; return; }
             if (v.panicTimer > 0) {
@@ -3092,6 +3099,16 @@
                 v.walkPhase += dt * (Math.abs(distFromHome) > 75 ? 7 : 4);
             }
         });
+
+        if (canDonateHint && state === 'playing') {
+            spaceHintTimer += dt;
+            if (spaceHintTimer >= 6) {
+                spaceHintTimer = 0;
+                addFloat(robin.x, robin.y - 115, 'Tipp: SPACE = 5 Gold spenden 🪙', '#fde047', 16);
+            }
+        } else {
+            spaceHintTimer = Math.max(0, spaceHintTimer - dt * 0.5);
+        }
 
         // Guards
         for (const g of guards) {
@@ -3720,7 +3737,7 @@
             const near = Math.abs(v.x - robin.x) < 120;
             ctx.font = '800 12px Nunito, sans-serif';
             ctx.fillStyle = near ? '#38bdf8' : '#fde047';
-            ctx.fillText(near ? '[E] Reden / Aufgabe' : (v.kind === 'fetch' ? '📦' : '❓'), 0, -86);
+            ctx.fillText(near ? '💬 Aufgabe!' : (v.kind === 'fetch' ? '📦' : '❓'), 0, -86);
         } else if (v.happyTimer > 0) {
             ctx.font = '800 16px Nunito, sans-serif'; ctx.fillText('❤️', 0, -86);
         }
