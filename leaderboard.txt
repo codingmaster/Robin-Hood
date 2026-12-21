@@ -1,7 +1,0 @@
-# Robin Hood: Abenteuer in Sherwood – Leaderboard
-# Format: Name | Punkte | Schwierigkeit | Aufgaben | Level | Datum
-Michael | 7210 | medium | 9 | 3 | 2026-12-20
-Emma | 6154 | easy | 9 | 3 | 2026-12-20
-Maid Marian | 920 | hard | 8 | 3 | 2026-12-20
-Robin | 650 | medium | 5 | 2 | 2026-12-20
-Little John | 480 | easy | 4 | 2 | 2026-12-20

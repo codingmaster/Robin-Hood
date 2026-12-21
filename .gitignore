@@ -13,3 +13,4 @@
 # Local / temporary
 *.log
 tmp/
+leaderboard.txt
