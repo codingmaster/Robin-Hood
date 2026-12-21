@@ -2381,7 +2381,7 @@
 
     let spaceHintTimer = 0;
     function openVillagerDialog(v) {
-        v.dialogOpened = true;
+        v.dialogCooldown = 3.5;
         state = 'dialog';
         keys.left = keys.right = keys.up = keys.down = false;
         sfx('dialog');
@@ -3086,7 +3086,8 @@
         // Villagers
         let canDonateHint = false;
         villagers.forEach(v => {
-            if (!v.questDone && !v.dialogOpened && state === 'playing' && Math.abs(v.x - robin.x) < 58 && Math.abs(v.y - robin.y) < 60) {
+            if (v.dialogCooldown > 0) v.dialogCooldown -= dt;
+            if (!v.questDone && !(v.dialogCooldown > 0) && state === 'playing' && Math.abs(v.x - robin.x) < 58 && Math.abs(v.y - robin.y) < 60) {
                 openVillagerDialog(v);
                 return;
             }
