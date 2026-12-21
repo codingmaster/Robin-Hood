@@ -2959,6 +2959,15 @@
                 }
             }
         }
+        for (const v of villagers) {
+            const vHalfW = 16;
+            if (robin.y > v.y - 68 && robin.y - rH < v.y) {
+                if (Math.abs(nextX - v.x) < robin.halfW + vHalfW) {
+                    if (prevX < v.x) nextX = v.x - (robin.halfW + vHalfW);
+                    else nextX = v.x + (robin.halfW + vHalfW);
+                }
+            }
+        }
 
         const moved = Math.abs(nextX - robin.x) > 0.2;
         robin.x = nextX;
