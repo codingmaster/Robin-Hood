@@ -2151,6 +2151,8 @@
                 y: GROUND_Y,
                 homeX: vx,
                 kind: vc.kind,
+                tasksDone: 0,
+                tasksTotal: vc.tasksTotal || 1,
                 req: fetchTask ? { ...fetchTask.req } : (vc.req || null),
                 subject: vc.kind === 'quiz' ? (quiz.subject || '') : '',
                 story: vc.kind === 'quiz' ? quiz.story : (fetchTask ? fetchTask.story : vc.story),
@@ -2379,6 +2381,18 @@
         return Object.entries(req).map(([k, n]) => `${n}x ${RES_META[k].icon} ${RES_META[k].label}`).join(' + ');
     }
 
+    function completeVillagerTask(v) {
+        v.tasksDone = (v.tasksDone || 0) + 1;
+        v.tasksTotal = v.tasksTotal || 1;
+        v.happyTimer = 3.5;
+        totalQuestsSolved++;
+        if (v.tasksDone >= v.tasksTotal) {
+            v.questDone = true;
+        } else {
+            v.dialogCooldown = 3.5;
+        }
+    }
+
     let spaceHintTimer = 0;
     function openVillagerDialog(v) {
         v.dialogCooldown = 3.5;
@@ -2463,9 +2477,7 @@
                             b.classList.add('correct');
                             dlgOptions.querySelectorAll('.dlg-opt').forEach(el => { el.disabled = true; });
                             reqEntries.forEach(([k, n]) => { inv[k] -= n; });
-                            v.questDone = true;
-                            v.happyTimer = 3.5;
-                            totalQuestsSolved++;
+                            completeVillagerTask(v);
                             inv.gold += 8;
                             addScore(Math.round(180 * diff.scoreMult));
                             sfx('right');
@@ -2509,9 +2521,7 @@
                                 solved = true;
                                 b.classList.add('correct');
                                 dlgOptions.querySelectorAll('.dlg-opt').forEach(el => { el.disabled = true; });
-                                v.questDone = true;
-                                v.happyTimer = 3.5;
-                                totalQuestsSolved++;
+                                completeVillagerTask(v);
                                 inv.gold += 8;
                                 addScore(Math.round(150 * diff.scoreMult));
                                 sfx('right');
@@ -3791,9 +3801,12 @@
             ctx.font = '800 18px Nunito, sans-serif'; ctx.fillStyle = '#ef4444'; ctx.fillText('❗', 0, -86);
         } else if (!v.questDone) {
             const near = Math.abs(v.x - robin.x) < 120;
+            const tDone = v.tasksDone || 0;
+            const tTotal = v.tasksTotal || 1;
+            const prog = tTotal > 1 ? ` (${tDone}/${tTotal})` : '';
             ctx.font = '800 12px Nunito, sans-serif';
             ctx.fillStyle = near ? '#38bdf8' : '#fde047';
-            ctx.fillText(near ? '💬 Aufgabe!' : (v.kind === 'fetch' ? '📦' : '❓'), 0, -86);
+            ctx.fillText(near ? `💬 Aufgabe${prog}!` : `${v.kind === 'fetch' ? '📦' : '❓'}${prog}`, 0, -86);
         } else if (v.happyTimer > 0) {
             ctx.font = '800 16px Nunito, sans-serif'; ctx.fillText('❤️', 0, -86);
         }
