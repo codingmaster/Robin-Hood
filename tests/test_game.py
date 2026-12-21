@@ -23,13 +23,26 @@ class TestRobinHoodGame(unittest.TestCase):
         cls.questions_js = read_file("assets/js/questions.js")
         cls.sticker_js = read_file("assets/js/sticker-book.js")
 
-    def test_questions_cover_all_four_grades(self):
+    def test_questions_cover_all_five_grades_with_40_each_and_no_duplicates(self):
+        import json
         self.assertIn("window.QUIZ_DATA", self.questions_js)
-        for grade in (1, 2, 3, 4):
-            self.assertRegex(self.questions_js, rf"\b{grade}:\s*\[")
-        for subject in ("deutsch", "mathe", "sachkunde"):
-            count = self.questions_js.count(f'subject: "{subject}"')
-            self.assertGreaterEqual(count, 10, f"Expected >= 10 {subject} questions")
+        self.assertIn('data-grade="5"', self.html)
+        parts = re.split(r"\n  (\d):\s*\[", self.questions_js)
+        grades_seen = set()
+        for i in range(1, len(parts), 2):
+            g = int(parts[i])
+            grades_seen.add(g)
+            body = parts[i + 1]
+            counts = {"deutsch": 0, "mathe": 0, "sachkunde": 0}
+            for m in re.finditer(r'subject:\s*"([^"]+)",\s*q:\s*"[^"]*",\s*options:\s*(\[[^\]]+\]),\s*answer:\s*(\d+)', body):
+                subj, opts_json, ans = m.groups()
+                counts[subj] += 1
+                opts = json.loads(opts_json)
+                self.assertEqual(len(opts), len(set(opts)), f"Duplicate options in grade {g}: {opts}")
+                self.assertTrue(0 <= int(ans) < len(opts), f"Answer out of range in grade {g}")
+            for subj, cnt in counts.items():
+                self.assertGreaterEqual(cnt, 40, f"Grade {g} {subj} has only {cnt} < 40 questions")
+        self.assertEqual(grades_seen, {1, 2, 3, 4, 5}, "Expected grades 1..5 in questions.js")
 
     def test_sticker_book_has_valid_entries(self):
         self.assertIn("window.STICKER_BOOK", self.sticker_js)

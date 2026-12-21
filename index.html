@@ -845,11 +845,12 @@
             </div>
 
             <div class="sec-lbl">Klasse wählen (Lernaufgaben)</div>
-            <div class="ally-row" id="startGradeRow" style="grid-template-columns:repeat(4,1fr);">
-                <button class="sel-btn ally" data-grade="1"><strong>1. Klasse</strong><span>Leichte Aufgaben</span></button>
-                <button class="sel-btn selected ally" data-grade="2"><strong>2. Klasse</strong><span>Basis-Mix</span></button>
-                <button class="sel-btn ally" data-grade="3"><strong>3. Klasse</strong><span>Kniffliger</span></button>
-                <button class="sel-btn ally" data-grade="4"><strong>4. Klasse</strong><span>Profi-Quiz</span></button>
+            <div class="ally-row" id="startGradeRow" style="grid-template-columns:repeat(5,1fr);">
+                <button class="sel-btn ally" data-grade="1"><strong>1. Klasse</strong><span>Leicht</span></button>
+                <button class="sel-btn selected ally" data-grade="2"><strong>2. Klasse</strong><span>Basis</span></button>
+                <button class="sel-btn ally" data-grade="3"><strong>3. Klasse</strong><span>Mittel</span></button>
+                <button class="sel-btn ally" data-grade="4"><strong>4. Klasse</strong><span>Knifflig</span></button>
+                <button class="sel-btn ally" data-grade="5"><strong>5. Klasse</strong><span>Profi</span></button>
             </div>
 
             <div class="rules-box">
@@ -1431,7 +1432,7 @@
     let selectedGrade = 2;
     try {
         const sg = parseInt(localStorage.getItem('rh_grade') || '2', 10);
-        if (sg >= 1 && sg <= 4) selectedGrade = sg;
+        if (sg >= 1 && sg <= 5) selectedGrade = sg;
     } catch (_) {}
     const updateGradeButtons = () => {
         document.querySelectorAll('#startGradeRow .sel-btn').forEach(b => {
