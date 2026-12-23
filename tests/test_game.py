@@ -92,6 +92,10 @@ class TestRobinHoodGame(unittest.TestCase):
     def test_goatcounter_present(self):
         self.assertIn("codingmaster.goatcounter.com/count", self.html)
 
+    def test_no_duplicate_dynamic_math_options(self):
+        self.assertIn("uniqueNumOpts", self.html)
+        self.assertNotIn("String(Math.max(0, ans - 1))", self.html)
+
     def test_mobile_viewport_fix_present(self):
         self.assertIn("100dvh", self.html)
         self.assertIn("safe-area-inset-bottom", self.html)
