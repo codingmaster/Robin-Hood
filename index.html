@@ -1578,12 +1578,12 @@
     let scale = 1;
     let cameraX = 0;
 
-    // 4 Scrolling Levels (incl. Holiday Season Special Level 4)
+    // 4 Doubled Scrolling Levels (6400px - 7600px, incl. Holiday Season Special Level 4)
     const LEVELS = [
-        { id: 1, name: 'Sherwood Forest',        width: 3400, exitX: 3240 },
-        { id: 2, name: 'Das Dorf Nottingham',    width: 3800, exitX: 3640 },
-        { id: 3, name: 'Schloss Nottingham',     width: 3600, exitX: 3440 },
-        { id: 4, name: 'Winterfest in Sherwood', width: 3200, exitX: 3040, isHoliday: true }
+        { id: 1, name: 'Sherwood Forest',        width: 6800, exitX: 6600 },
+        { id: 2, name: 'Das Dorf Nottingham',    width: 7600, exitX: 7400 },
+        { id: 3, name: 'Schloss Nottingham',     width: 7200, exitX: 7000 },
+        { id: 4, name: 'Winterfest in Sherwood', width: 6400, exitX: 6200, isHoliday: true }
     ];
     let holidayOrnaments = [];
     const HOLIDAY_ORNAMENT_NAMES = [
@@ -1833,32 +1833,52 @@
 
     const VILLAGER_CONFIGS = {
         0: [
-            { name: 'Bäcker Thomas', tunic: '#d97706', hat: '#fefce8', x: 640,  kind: 'fetch', req: { wheat: 2 }, story: '„Robin! Der Sheriff hat mein Mehl gestohlen. Bringst du mir 2 Weizen vom Waldpfad?“' },
-            { name: 'Waldlehrerin Mia', tunic: '#0ea5e9', hat: '#fef08a', x: 1120, kind: 'quiz' },
-            { name: 'Försterin Lena', tunic: '#15803d', hat: '#fef08a', x: 1640, kind: 'quiz' },
-            { name: 'Kräuterhexe Anja', tunic: '#7c3aed', hat: '#fbcfe8', x: 2140, kind: 'quiz' },
-            { name: 'Holzfäller Hans', tunic: '#92400e', hat: '#e7e5e4', x: 2640, kind: 'fetch', req: { stone: 2 }, story: '„Unsere Waldbrücke wackelt! Bringst du mir 2 Stein, damit wir sie sichern können?“' }
+            { name: 'Bäcker Thomas', tunic: '#d97706', hat: '#fefce8', x: 560,  kind: 'fetch', req: { wheat: 2 }, story: '„Robin! Der Sheriff hat mein Mehl gestohlen. Bringst du mir 2 Weizen vom Waldpfad?“' },
+            { name: 'Waldlehrerin Mia', tunic: '#0ea5e9', hat: '#fef08a', x: 1180, kind: 'quiz' },
+            { name: 'Holzfäller Hans', tunic: '#92400e', hat: '#e7e5e4', x: 1800, kind: 'fetch', req: { stone: 2 }, story: '„Unsere Waldbrücke wackelt! Bringst du mir 2 Stein, damit wir sie sichern können?“' },
+            { name: 'Försterin Lena', tunic: '#15803d', hat: '#fef08a', x: 2420, kind: 'quiz' },
+            { name: 'Bauer Konrad', tunic: '#b45309', hat: '#fde68a', x: 3040, kind: 'fetch', req: { straw: 2 }, story: '„Unser Scheunendach braucht 2 Stroh vor dem Regen!“' },
+            { name: 'Kräuterhexe Anja', tunic: '#7c3aed', hat: '#fbcfe8', x: 3660, kind: 'quiz' },
+            { name: 'Müller Paul', tunic: '#ca8a04', hat: '#fefce8', x: 4280, kind: 'fetch', req: { wheat: 2 }, story: '„Ohne 2 Weizen steht meine Mühle still. Kannst du helfen?“' },
+            { name: 'Jägerin Sophie', tunic: '#166534', hat: '#fde047', x: 4900, kind: 'quiz' },
+            { name: 'Zimmermann Leo', tunic: '#78350f', hat: '#e7e5e4', x: 5520, kind: 'fetch', req: { stone: 2 }, story: '„Für das Lagerfeuer-Fundament fehlen mir noch 2 Stein!“' },
+            { name: 'Waldfee Clara', tunic: '#0284c7', hat: '#e0f2fe', x: 6140, kind: 'quiz' }
         ],
         1: [
-            { name: 'Bäuerin Klara', tunic: '#7c3aed', hat: '#fde68a', x: 700,  kind: 'fetch', req: { straw: 2 }, story: '„Der Wind hat unser Stalldach abgedeckt! Bringe mir bitte 2 Stroh für die Reparatur.“' },
-            { name: 'Schulmeister Felix', tunic: '#2563eb', hat: '#fef08a', x: 1260, kind: 'quiz' },
-            { name: 'Schmied Otto', tunic: '#475569', hat: '#e2e8f0', x: 1860, kind: 'quiz' },
-            { name: 'Marktfrau Lotte', tunic: '#be123c', hat: '#fde68a', x: 2380, kind: 'quiz' },
-            { name: 'Marion (verkleidet)', tunic: '#be185d', hat: '#fbcfe8', x: 2920, kind: 'fetch', req: { gold: 10 }, story: '„Schnell, Robin! Wir brauchen 10 Gold, um das Schloss-Tor freizukaufen!“' }
+            { name: 'Bäuerin Klara', tunic: '#7c3aed', hat: '#fde68a', x: 620,  kind: 'fetch', req: { straw: 2 }, story: '„Der Wind hat unser Stalldach abgedeckt! Bringe mir bitte 2 Stroh für die Reparatur.“' },
+            { name: 'Schulmeister Felix', tunic: '#2563eb', hat: '#fef08a', x: 1320, kind: 'quiz' },
+            { name: 'Steinmetz Bruno', tunic: '#64748b', hat: '#e2e8f0', x: 2020, kind: 'fetch', req: { stone: 2 }, story: '„Die Dorfstraße hat ein Loch! Hilfst du mir mit 2 Stein?“' },
+            { name: 'Schmied Otto', tunic: '#475569', hat: '#e2e8f0', x: 2720, kind: 'quiz' },
+            { name: 'Bäckerin Grete', tunic: '#d97706', hat: '#ffffff', x: 3420, kind: 'fetch', req: { wheat: 2 }, story: '„Die Kinder im Dorf haben Hunger. Bringst du 2 Weizen?“' },
+            { name: 'Marktfrau Lotte', tunic: '#be123c', hat: '#fde68a', x: 4120, kind: 'quiz' },
+            { name: 'Händlerin Martha', tunic: '#0f766e', hat: '#ccfbf1', x: 4820, kind: 'fetch', req: { gold: 10 }, story: '„Wir sammeln 10 Gold für neue Laternen im Dorf!“' },
+            { name: 'Spielmann Ben', tunic: '#9333ea', hat: '#f3e8ff', x: 5520, kind: 'quiz' },
+            { name: 'Marion (verkleidet)', tunic: '#be185d', hat: '#fbcfe8', x: 6220, kind: 'fetch', req: { straw: 2 }, story: '„Für das Versteck im Heuwagen brauchen wir noch 2 Stroh!“' },
+            { name: 'Nachtwächter Erik', tunic: '#1e3a8a', hat: '#fef08a', x: 6920, kind: 'quiz' }
         ],
         2: [
-            { name: 'Köchin Berta', tunic: '#ea580c', hat: '#ffffff', x: 680,  kind: 'fetch', req: { wheat: 2, straw: 1 }, story: '„Die Gefangenen im Hof haben Hunger und frieren! Bringe mir 2 Weizen und 1 Stroh.“' },
-            { name: 'Gelehrter Konrad', tunic: '#1d4ed8', hat: '#fde68a', x: 1220, kind: 'quiz' },
-            { name: 'Wächter Paul', tunic: '#0f766e', hat: '#99f6e4', x: 1780, kind: 'quiz' },
-            { name: 'Alter Erzähler', tunic: '#6b21a8', hat: '#fef08a', x: 2660, kind: 'quiz' }
+            { name: 'Köchin Berta', tunic: '#ea580c', hat: '#ffffff', x: 600,  kind: 'fetch', req: { wheat: 2, straw: 1 }, story: '„Die Gefangenen im Hof haben Hunger und frieren! Bringe mir 2 Weizen und 1 Stroh.“' },
+            { name: 'Gelehrter Konrad', tunic: '#1d4ed8', hat: '#fde68a', x: 1240, kind: 'quiz' },
+            { name: 'Waffenschmied Karl', tunic: '#475569', hat: '#cbd5e1', x: 1880, kind: 'fetch', req: { stone: 2 }, story: '„Wir brauchen 2 Stein, um das Schloss-Gitter zu blockieren!“' },
+            { name: 'Wächter Paul', tunic: '#0f766e', hat: '#99f6e4', x: 2520, kind: 'quiz' },
+            { name: 'Bote Tobias', tunic: '#b45309', hat: '#fef3c7', x: 3160, kind: 'fetch', req: { straw: 2 }, story: '„Mein Pferd braucht 2 Stroh für die lange Reise!“' },
+            { name: 'Bibliothekarin Ina', tunic: '#6b21a8', hat: '#fef08a', x: 3800, kind: 'quiz' },
+            { name: 'Küche-Helfer Max', tunic: '#d97706', hat: '#ffffff', x: 4440, kind: 'fetch', req: { wheat: 2 }, story: '„Für das Festmahl nach dem Sieg fehlen noch 2 Weizen!“' },
+            { name: 'Burgkaplan Franz', tunic: '#334155', hat: '#e2e8f0', x: 5080, kind: 'quiz' },
+            { name: 'Schlüsselmeister Jan', tunic: '#0369a1', hat: '#bae6fd', x: 5720, kind: 'fetch', req: { gold: 10 }, story: '„Mit 10 Gold können wir den letzten Wächter ablenken!“' },
+            { name: 'Alter Erzähler', tunic: '#6b21a8', hat: '#fef08a', x: 6260, kind: 'quiz' }
         ],
         3: [
-            { name: 'Wichtel Toni', tunic: '#dc2626', hat: '#fef08a', x: 560,  kind: 'quiz', ornamentIdx: 0 },
-            { name: 'Bäckerin Hilde', tunic: '#16a34a', hat: '#ffffff', x: 1020, kind: 'quiz', ornamentIdx: 13 },
-            { name: 'Forstmeister Rolf', tunic: '#15803d', hat: '#fde68a', x: 1480, kind: 'quiz', ornamentIdx: 9 },
-            { name: 'Sängerin Ella', tunic: '#2563eb', hat: '#e0f2fe', x: 1940, kind: 'quiz', ornamentIdx: 12 },
-            { name: 'Kaufmann Lukas', tunic: '#b45309', hat: '#fef3c7', x: 2380, kind: 'quiz', ornamentIdx: 10 },
-            { name: 'Tannen-Oma Frieda', tunic: '#9333ea', hat: '#fae8ff', x: 2740, kind: 'quiz', ornamentIdx: 15 }
+            { name: 'Wichtel Toni', tunic: '#dc2626', hat: '#fef08a', x: 520,  kind: 'quiz', ornamentIdx: 0 },
+            { name: 'Backstuben-Lina', tunic: '#b45309', hat: '#ffffff', x: 1080, kind: 'fetch', req: { wheat: 2 }, story: '„Für die Weihnachtsplätzchen brauche ich 2 Weizen!“', ornamentIdx: 1 },
+            { name: 'Bäckerin Hilde', tunic: '#16a34a', hat: '#ffffff', x: 1640, kind: 'quiz', ornamentIdx: 13 },
+            { name: 'Stallmeister Knut', tunic: '#78350f', hat: '#fde68a', x: 2200, kind: 'fetch', req: { straw: 2 }, story: '„Die Rentiere wünschen sich 2 frisches Stroh!“', ornamentIdx: 2 },
+            { name: 'Forstmeister Rolf', tunic: '#15803d', hat: '#fde68a', x: 2760, kind: 'quiz', ornamentIdx: 9 },
+            { name: 'Steinbauer Piet', tunic: '#64748b', hat: '#e2e8f0', x: 3320, kind: 'fetch', req: { stone: 2 }, story: '„Für die Schneeburg-Mauer fehlen mir 2 Stein!“', ornamentIdx: 4 },
+            { name: 'Sängerin Ella', tunic: '#2563eb', hat: '#e0f2fe', x: 3880, kind: 'quiz', ornamentIdx: 12 },
+            { name: 'Laternen-Wirt Ivo', tunic: '#ca8a04', hat: '#fef3c7', x: 4440, kind: 'fetch', req: { gold: 10 }, story: '„Mit 10 Gold kaufen wir Kerzen für alle Fenster!“', ornamentIdx: 6 },
+            { name: 'Kaufmann Lukas', tunic: '#b45309', hat: '#fef3c7', x: 5000, kind: 'quiz', ornamentIdx: 10 },
+            { name: 'Tannen-Oma Frieda', tunic: '#9333ea', hat: '#fae8ff', x: 5560, kind: 'quiz', ornamentIdx: 15 }
         ]
     };
 
@@ -2087,6 +2107,36 @@
             );
         }
 
+        // Extra obstacles & higher 3-tier climbable towers for the doubled level lengths (all solidly grounded)
+        const towerXs = idx === 0
+            ? [3450, 4150, 4750, 5350, 5950]
+            : idx === 1
+                ? [3700, 4450, 5200, 5950, 6700]
+                : idx === 2
+                    ? [3400, 4100, 4800, 5500, 6100]
+                    : [3200, 3900, 4600, 5300];
+        towerXs.forEach((tx, k) => {
+            if (k % 2 === 0) {
+                // 3-step climbable wooden crate pyramid (up to GROUND_Y - 196)
+                obstacles.push(
+                    { type: 'crate', x: tx,       y: GROUND_Y - 56,  w: 64, h: 56 },
+                    { type: 'crate', x: tx + 64,  y: GROUND_Y - 116, w: 64, h: 116 },
+                    { type: 'crate', x: tx + 128, y: GROUND_Y - 176, w: 68, h: 176 },
+                    { type: 'log',   x: tx + 196, y: GROUND_Y - 52,  w: 116, h: 52 }
+                );
+                pickups.push({ type: 'gold', x: tx + 162, y: GROUND_Y - 198, bob: k });
+            } else {
+                // Double barrel + elevated log lookout
+                obstacles.push(
+                    { type: 'barrel', x: tx,       y: GROUND_Y - 58,  w: 60, h: 58 },
+                    { type: 'crate',  x: tx + 60,  y: GROUND_Y - 118, w: 68, h: 118 },
+                    { type: 'crate',  x: tx + 128, y: GROUND_Y - 118, w: 68, h: 118 },
+                    { type: 'log',    x: tx + 128, y: GROUND_Y - 166, w: 120, h: 48 }
+                );
+                pickups.push({ type: 'arrow', arrowType: ['net', 'double', 'glue', 'itch', 'fog'][k % 5], x: tx + 188, y: GROUND_Y - 188, bob: k });
+            }
+        });
+
         // Helper: find supporting surface (ground or climbable obstacle top) at X
         const isInsideObstacle = (px, py, pad = 20) => obstacles.some(o =>
             px + pad > o.x && px - pad < o.x + o.w && py + pad > o.y && py - pad < o.y + o.h
@@ -2174,12 +2224,14 @@
             });
         });
 
-        // Guards (with dynamic spawn jitter & patrol speed variation)
+        // Guards (evenly distributed across doubled level widths)
         const gXs = idx === 0
-            ? [1020, 1520, 2060, 2480, 3020]
+            ? [880, 1480, 2080, 2680, 3280, 3880, 4480, 5080, 5680, 6280]
             : idx === 1
-                ? [1240, 1680, 2020, 2440, 2820, 3360]
-                : [1120, 1600, 2180, 2560, 2880];
+                ? [960, 1620, 2280, 2940, 3600, 4260, 4920, 5580, 6240, 6900]
+                : idx === 2
+                    ? [920, 1520, 2120, 2720, 3320, 3920, 4520, 5120, 5720, 6160]
+                    : [840, 1400, 1960, 2520, 3080, 3640, 4200, 4760, 5320];
 
         gXs.forEach((baseGx, i) => {
             let gx = Math.max(420, Math.min(lvl.exitX - 180, baseGx + (Math.random() * 2 - 1) * 48));
@@ -2257,7 +2309,7 @@
             [320, 960, 1700, 2380, 2980].forEach(x => props.push({ type: 'banner', x }));
             [240, 740, 1400, 2060, 2740, 3260].forEach(x => props.push({ type: 'torch', x }));
             boss = {
-                x: 3120,
+                x: 6640,
                 y: 455,
                 hp: diff.bossHp,
                 maxHp: diff.bossHp,
