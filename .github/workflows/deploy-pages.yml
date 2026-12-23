@@ -34,11 +34,9 @@ jobs:
       - name: Prepare combined site (main at /, dev at /dev/)
         run: |
           mkdir -p _site _site/dev
-          git worktree add _main main
-          cp -r _main/index.html _main/version.html _main/assets _site/
-          git worktree add _dev dev 2>/dev/null || true
-          if [ -d "_dev" ]; then
-            cp -r _dev/index.html _dev/version.html _dev/assets _site/dev/
+          git archive origin/main index.html version.html assets | tar -x -C _site
+          if git rev-parse --verify origin/dev >/dev/null 2>&1; then
+            git archive origin/dev index.html version.html assets | tar -x -C _site/dev
           fi
 
       - name: Upload Pages artifact
