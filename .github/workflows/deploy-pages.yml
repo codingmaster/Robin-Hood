@@ -1,0 +1,51 @@
+name: Deploy Production (main) and Development (dev) to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run unit tests
+        run: python3 -m unittest tests/test_game.py -v
+
+      - name: Prepare combined site (main at /, dev at /dev/)
+        run: |
+          mkdir -p _site _site/dev
+          git worktree add _main main
+          cp -r _main/index.html _main/version.html _main/assets _site/
+          git worktree add _dev dev 2>/dev/null || true
+          if [ -d "_dev" ]; then
+            cp -r _dev/index.html _dev/version.html _dev/assets _site/dev/
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
